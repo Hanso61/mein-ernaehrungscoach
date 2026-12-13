@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b52">
+  <title>Mein Ernährungscoach</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f7f4;
+      color: #20332b;
+    }
+    header {
+      background: #176b52;
+      color: white;
+      padding: 25px 20px;
+      border-radius: 0 0 24px 24px;
+    }
+    header h1 { margin: 0 0 7px; font-size: 25px; }
+    header p { margin: 0; opacity: .9; }
+    main { max-width: 650px; margin: auto; padding: 18px; }
+    .card {
+      background: white;
+      border-radius: 17px;
+      padding: 18px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 12px #163b2710;
+    }
+    h2 { font-size: 18px; margin: 0 0 14px; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat {
+      background: #eaf4ef;
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .stat strong { display: block; font-size: 23px; color: #176b52; }
+    .stat span { font-size: 13px; color: #587065; }
+    button {
+      background: #176b52;
+      color: white;
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary { background: #e5f1eb; color: #176b52; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd9d1;
+      border-radius: 10px;
+      font-size: 16px;
+      margin: 7px 0 12px;
+    }
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .nav button { padding: 11px 5px; font-size: 13px; }
+    .muted { color: #718078; font-size: 13px; }
+    #meldung { margin-top: 10px; color: #176b52; }
+    footer { text-align: center; padding: 20px; color: #819087; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Mein Ernährungscoach</h1>
+  <p>Dein Weg zu einem gesünderen Alltag.</p>
+</header>
+
+<main>
+  <div class="nav">
+    <button onclick="zeige('tagebuch')">🍎 Tagebuch</button>
+    <button onclick="zeige('gewicht')">⚖️ Gewicht</button>
+    <button onclick="zeige('fasten')">⏱️ Fasten</button>
+  </div>
+
+  <section class="card">
+    <h2>Dein Tagesüberblick</h2>
+    <div class="stats">
+      <div class="stat">
+        <strong id="kalorien">0</strong>
+        <span>Kalorien eingetragen</span>
+      </div>
+      <div class="stat">
+        <strong id="eiweiss">0 g</strong>
+        <span>Eiweiß eingetragen</span>
+      </div>
+    </div>
+    <p class="muted">Hier siehst du später deine persönlichen Tagesziele.</p>
+  </section>
+
+  <section class="card" id="tagebuch">
+    <h2>🍎 Ernährungstagebuch</h2>
+    <label for="essen">Was hast du gegessen?</label>
+    <input id="essen" placeholder="z. B. Haferflocken mit Joghurt">
+    <label for="kcal">Kalorien (geschätzt)</label>
+    <input id="kcal" type="number" min="0" placeholder="z. B. 350">
+    <label for="protein">Eiweiß in Gramm</label>
+    <input id="protein" type="number" min="0" placeholder="z. B. 20">
+    <button onclick="eintragen()">Eintrag speichern</button>
+    <p id="meldung"></p>
+    <div id="liste"></div>
+  </section>
+
+  <section class="card" id="gewicht">
+    <h2>⚖️ Gewicht</h2>
+    <p class="muted">Deine Entwicklung festhalten.</p>
+    <input id="gewichtWert" type="number" min="1" step="0.1" placeholder="Gewicht in kg">
+    <button onclick="gewichtSpeichern()">Gewicht speichern</button>
+    <p id="gewichtMeldung"></p>
+  </section>
+
+  <section class="card" id="fasten">
+    <h2>⏱️ Intervallfasten</h2>
+    <p>Plane später dein persönliches Fastenfenster, zum Beispiel 16:8 oder 18:6.</p>
+    <button class="secondary" onclick="alert('Der Fasten-Timer wird in einem späteren Schritt ergänzt.')">
+      Fastenbereich öffnen
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>🤖 Dein KI-Coach</h2>
+    <p>Hier soll später die intelligente Unterstützung für Ernährung, Bewegung und deine Ziele entstehen.</p>
+    <p class="muted">Die KI-Funktionen werden wir Schritt für Schritt ergänzen.</p>
+  </section>
+
+  <section class="card">
+    <h2>💡 Körper-Wissen</h2>
+    <p>Entdecke später verständliche Informationen über Stoffwechsel, Eiweiß, Zucker, Schlaf und Bewegung.</p>
+  </section>
+</main>
+
+<footer>Mein Ernährungscoach · Erste Testversion</footer>
+
+<script>
+  let tagesKalorien = 0;
+  let tagesEiweiss = 0;
+
+  function eintragen() {
+    const essen = document.getElementById("essen").value.trim();
+    const kcal = Number(document.getElementById("kcal").value);
+    const protein = Number(document.getElementById("protein").value);
+
+    if (!essen || !Number.isFinite(kcal) || !Number.isFinite(protein) ||
+        kcal < 0 || protein < 0 ||
+        document.getElementById("kcal").value === "" ||
+        document.getElementById("protein").value === "") {
+      document.getElementById("meldung").textContent =
+        "Bitte alle Felder korrekt ausfüllen.";
+      return;
+    }
+
+    tagesKalorien += kcal;
+    tagesEiweiss += protein;
+
+    document.getElementById("kalorien").textContent = tagesKalorien;
+    document.getElementById("eiweiss").textContent = tagesEiweiss + " g";
+
+    const eintrag = document.createElement("p");
+    eintrag.textContent = essen + " – " + kcal + " kcal – " + protein + " g Eiweiß";
+    document.getElementById("liste").appendChild(eintrag);
+
+    document.getElementById("meldung").textContent = "Eintrag hinzugefügt!";
+    document.getElementById("essen").value = "";
+    document.getElementById("kcal").value = "";
+    document.getElementById("protein").value = "";
+  }
+
+  function gewichtSpeichern() {
+    const wert = Number(document.getElementById("gewichtWert").value);
+    if (!Number.isFinite(wert) || wert <= 0 ||
+        document.getElementById("gewichtWert").value === "") {
+      document.getElementById("gewichtMeldung").textContent =
+        "Bitte ein gültiges Gewicht eingeben.";
+      return;
+    }
+    document.getElementById("gewichtMeldung").textContent =
+      "Gewicht eingetragen: " + wert + " kg";
+  }
+
+  function zeige(id) {
+    document.getElementById(id).scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+</script>
+
+</body>
+</html>
