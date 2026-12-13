@@ -3,365 +3,374 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16794b">
-<title>Mein Ernährungscoach</title>
-  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111a18">
+<title>Ernährungscoach</title>
 <style>
-
-* {
-  box-sizing: border-box;
+:root {
+  --bg:#101715;
+  --panel:#19231f;
+  --panel2:#202d27;
+  --green:#19c58b;
+  --green2:#0e9f70;
+  --text:#f1f7f3;
+  --muted:#91a49a;
+  --line:#2b3a32;
 }
-
-body {
-  margin: 0;
-  background: #101815;
-  color: #edf5f0;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
-
-header {
-  background: linear-gradient(135deg, #202c27, #101b17);
-  color: white;
-  padding: 25px 20px 30px;
-  border-bottom: 1px solid #28513f;
-  border-radius: 0 0 25px 25px;
+header{
+  padding:25px 20px 20px;
+  background:linear-gradient(135deg,#1b3028,#111a18);
+  border-bottom:1px solid var(--line);
 }
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
+.topline{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:13px;color:var(--green);font-weight:bold;letter-spacing:2px}
+.date{font-size:12px;color:var(--muted)}
+h1{font-size:27px;margin:17px 0 5px}
+.subtitle{color:var(--muted);font-size:14px}
+main{max-width:760px;margin:auto;padding:18px 16px 100px}
+.section-title{
+  font-size:17px;font-weight:bold;margin:25px 0 13px;
 }
-
-header p {
-  margin: 8px 0 0;
-  color: #a9d8bd;
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:17px;margin-bottom:13px;
 }
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 17px;
+.calorie-card{
+  background:linear-gradient(145deg,#1c382d,#19251f);
+  border:1px solid #285541;
 }
-
-.card {
-  background: #1b2521;
-  color: #edf5f0;
-  border: 1px solid #2a3932;
-  box-shadow: 0 4px 18px #00000030;
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 15px;
+.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:var(--muted);font-size:13px}
+.big-number{font-size:34px;font-weight:bold;margin:9px 0}
+.green{color:var(--green)}
+.progress{
+  height:9px;background:#34443b;border-radius:20px;
+  overflow:hidden;margin:12px 0 7px;
 }
-
-h2 {
-  font-size: 18px;
-  margin: 0 0 15px;
+.progress span{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--green2),#36e2a5);
+  border-radius:20px;transition:width .3s;
 }
-
-.muted, .small, label {
-  color: #a6b8ad;
+.macro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.macro{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:14px 10px;
 }
-
-.muted {
-  font-size: 13px;
+.macro strong{display:block;font-size:21px;margin:8px 0 5px}
+.macro small{color:var(--muted)}
+.macro .progress{height:5px;margin-bottom:0}
+input{
+  width:100%;background:#101a15;color:var(--text);
+  border:1px solid #34463b;border-radius:11px;
+  padding:13px;font-size:15px;outline:none;
 }
-
-.small {
-  font-size: 13px;
+input:focus{border-color:var(--green)}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{
+  border:0;border-radius:11px;padding:13px 16px;
+  background:var(--green);color:#082218;
+  font-weight:bold;font-size:14px;cursor:pointer;
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+button:active{transform:scale(.98)}
+.full{width:100%;margin-top:11px}
+.food-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 0;border-bottom:1px solid var(--line);
 }
-
-.stat {
-  background: #25312c;
-  padding: 14px;
-  border-radius: 14px;
+.food-row:last-child{border-bottom:0}
+.food-name{font-weight:bold;font-size:14px}
+.food-detail{font-size:12px;color:var(--muted);margin-top:5px}
+.delete{
+  background:#392522;color:#ffb5a7;padding:8px 11px;
 }
-
-.stat strong {
-  display: block;
-  font-size: 24px;
-  color: #42c99a;
-  margin: 7px 0;
+.water-number{font-size:29px;font-weight:bold}
+.water-cups{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.water-cups span{font-size:24px;opacity:.25}
+.water-cups span.filled{opacity:1}
+.note{
+  color:var(--muted);font-size:13px;line-height:1.6;
 }
-
-.progress {
-  height: 9px;
-  background: #39463f;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 9px;
+.placeholder{
+  border:1px dashed #3b5747;background:#17241e;
 }
-
-.progress span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #159b70, #43d5a2);
+footer{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#141e19;border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;
+  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
 }
-
-input {
-  width: 100%;
-  padding: 13px;
-  background: #111b17;
-  color: white;
-  border: 1px solid #40554a;
-  border-radius: 11px;
-  font-size: 16px;
-  margin: 6px 0 12px;
+footer a{
+  color:var(--muted);text-decoration:none;font-size:11px;
+  text-align:center;line-height:1.8;
 }
-
-input::placeholder {
-  color: #84958b;
+footer a span{display:block;font-size:19px}
+@media(min-width:600px){
+  main{padding-top:25px}
+  .macro-grid{gap:14px}
 }
-
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 13px 16px;
-  background: #159b70;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: #293d34;
-  color: #55d7a5;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.food {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #35443c;
-}
-
-.food:last-child {
-  border: 0;
-}
-
-footer {
-  text-align: center;
-  color: #91a69a;
-  font-size: 12px;
-  padding: 15px;
-}
-
-@media (max-width: 360px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-}
-
 </style>
 </head>
 <body>
+
 <header>
-  <h1>🌿 Mein Ernährungscoach</h1>
-  <p>Dein Tag. Deine Ernährung. Dein Fortschritt.</p>
+  <div class="topline">
+    <div class="logo">YOUR NUTRITION COACH</div>
+    <div class="date" id="today"></div>
+  </div>
+  <h1>Dein Tag. Deine Fortschritte.</h1>
+  <div class="subtitle">Kleine Schritte. Nachhaltige Ergebnisse.</div>
 </header>
 
 <main>
-  <section class="card">
-    <div class="row">
+  <div class="section-title">Deine Tagesübersicht</div>
+
+  <div class="card calorie-card">
+    <div class="flex">
+      <span class="muted">Kalorien heute</span>
+      <span class="green">● Tagesziel: 2.200 kcal</span>
+    </div>
+    <div class="big-number"><span id="calories">0</span> <span class="muted">kcal</span></div>
+    <div class="progress"><span id="calbar"></span></div>
+    <div class="flex muted">
+      <span id="remaining">2.200 kcal übrig</span>
+      <span id="percent">0 %</span>
+    </div>
+  </div>
+
+  <div class="macro-grid">
+    <div class="macro">
+      <small>Protein</small>
+      <strong><span id="protein">0</span> g</strong>
+      <div class="progress"><span id="probar"></span></div>
+    </div>
+    <div class="macro">
+      <small>Kohlenhydrate</small>
+      <strong><span id="carbs">0</span> g</strong>
+      <div class="progress"><span id="carbbar"></span></div>
+    </div>
+    <div class="macro">
+      <small>Fett</small>
+      <strong><span id="fat">0</span> g</strong>
+      <div class="progress"><span id="fatbar"></span></div>
+    </div>
+  </div>
+
+  <div class="section-title" id="food">Mahlzeiten & Ernährung</div>
+  <div class="card">
+    <div class="muted" style="margin-bottom:13px">Was hast du gegessen?</div>
+    <input id="foodName" placeholder="Lebensmittel oder Mahlzeit">
+    <div class="input-grid" style="margin-top:10px">
+      <input id="foodCal" type="number" min="0" placeholder="Kalorien (kcal)">
+      <input id="foodPro" type="number" min="0" placeholder="Protein (g)">
+      <input id="foodCarb" type="number" min="0" placeholder="Kohlenhydrate (g)">
+      <input id="foodFat" type="number" min="0" placeholder="Fett (g)">
+    </div>
+    <button class="full" onclick="addFood()">+ Mahlzeit hinzufügen</button>
+  </div>
+
+  <div class="card">
+    <div class="flex">
+      <strong>Dein Ernährungstagebuch</strong>
+      <span class="muted" id="mealCount">0 Einträge</span>
+    </div>
+    <div id="foodList" class="note" style="margin-top:10px">
+      Noch keine Mahlzeiten eingetragen.
+    </div>
+  </div>
+
+  <div class="section-title" id="water-section">Wasser trinken</div>
+  <div class="card">
+    <div class="flex">
       <div>
-        <div class="muted" id="today"></div>
-        <h2 style="margin-top:7px">Dein Tagesüberblick</h2>
+        <div class="muted">Heute getrunken</div>
+        <div class="water-number"><span id="water">0</span> <span class="muted">/ 8 Gläser</span></div>
       </div>
-      <span>💚</span>
+      <div style="font-size:34px">💧</div>
     </div>
-    <div class="stats">
-      <div class="stat">
-        <span class="muted">Kalorien</span>
-        <strong id="calories">0</strong>
-        <span class="small">von 2000 kcal</span>
-        <div class="progress"><span id="calbar"></span></div>
-      </div>
-      <div class="stat">
-        <span class="muted">Eiweiß</span>
-        <strong id="protein">0 g</strong>
-        <span class="small">von 120 g</span>
-        <div class="progress"><span id="probar"></span></div>
-      </div>
-      <div class="stat">
-        <span class="muted">Kohlenhydrate</span>
-        <strong id="carbs">0 g</strong>
-      </div>
-      <div class="stat">
-        <span class="muted">Fett</span>
-        <strong id="fat">0 g</strong>
-      </div>
+    <div class="water-cups" id="waterCups"></div>
+    <button onclick="addWater()">+ Ein Glas Wasser</button>
+    <button class="delete" onclick="resetWater()">Zurücksetzen</button>
+  </div>
+
+  <div class="section-title" id="weight-section">Dein Gewicht</div>
+  <div class="card">
+    <div class="muted" style="margin-bottom:12px">Aktuelles Gewicht eintragen</div>
+    <div class="flex">
+      <input id="weight" type="number" min="1" max="500" step="0.1" placeholder="z. B. 85,5">
+      <button onclick="saveWeight()">Speichern</button>
     </div>
-  </section>
+    <p class="note" id="weightResult">Dein gespeichertes Gewicht erscheint hier.</p>
+  </div>
 
-  <section class="card">
-    <h2>🍽️ Mahlzeit hinzufügen</h2>
-    <label>Was hast du gegessen?</label>
-    <input id="foodName" placeholder="z. B. Haferflocken mit Joghurt">
-    <div class="stats">
-      <div><label>Kalorien (kcal)</label><input id="foodCal" type="number" min="0" placeholder="350"></div>
-      <div><label>Eiweiß (g)</label><input id="foodPro" type="number" min="0" placeholder="20"></div>
-      <div><label>Kohlenhydrate (g)</label><input id="foodCarb" type="number" min="0" placeholder="40"></div>
-      <div><label>Fett (g)</label><input id="foodFat" type="number" min="0" placeholder="10"></div>
+  <div class="section-title">Dein Fastenbereich</div>
+  <div class="card placeholder">
+    <div class="flex">
+      <strong>⏱ Intervallfasten</strong>
+      <span class="green">In Vorbereitung</span>
     </div>
-    <button onclick="addFood()">+ Mahlzeit speichern</button>
-  </section>
+    <p class="note">Hier werden später deine Fastenfenster wie 16:8, 18:6 oder 20:4 und deine persönlichen Erinnerungen eingerichtet.</p>
+  </div>
 
-  <section class="card">
-    <h2>📋 Dein Ernährungstagebuch</h2>
-    <div id="foodList" class="muted">Noch keine Mahlzeiten eingetragen.</div>
-  </section>
-
-  <section class="card">
-    <h2>⚖️ Dein Gewicht</h2>
-    <label>Aktuelles Gewicht (kg)</label>
-    <input id="weight" type="number" min="1" step="0.1" placeholder="z. B. 85.5">
-    <button onclick="saveWeight()">Gewicht speichern</button>
-    <p id="weightResult" class="muted">Noch kein Gewicht gespeichert.</p>
-  </section>
-
-  <section class="card">
-    <h2>💧 Wasser trinken</h2>
-    <div class="row">
-      <div>
-        <strong id="water">0 von 8 Gläsern</strong>
-        <p class="muted">Ein Glas entspricht ungefähr 250 ml.</p>
-      </div>
-      <button onclick="addWater()">+ Glas</button>
+  <div class="section-title">Dein KI-Ernährungscoach</div>
+  <div class="card placeholder">
+    <div class="flex">
+      <strong>✦ Dein persönlicher Coach</strong>
+      <span class="green">In Vorbereitung</span>
     </div>
-  </section>
+    <p class="note">Dein Coach soll später deine Ernährung, Fortschritte und Ziele auswerten und dir alltagstaugliche Empfehlungen geben. Die echte KI-Anbindung folgt in einem späteren Entwicklungsschritt.</p>
+  </div>
 
-  <section class="card">
-    <h2>⏳ Fasten</h2>
-    <p class="muted">Dein Fastenbereich wird später mit individuellen Fastenplänen erweitert.</p>
-    <button class="secondary" onclick="alert('Die Fastenfunktion bauen wir als Nächstes aus.')">Fastenbereich öffnen</button>
-  </section>
-
-  <section class="card">
-    <h2>🤖 Dein KI-Coach</h2>
-    <p class="muted">Hier wird später dein persönlicher Ernährungscoach deine Ernährung und Fortschritte auswerten.</p>
-    <button class="secondary" onclick="alert('Dein KI-Coach wird in einem späteren Schritt eingerichtet.')">KI-Coach ansehen</button>
-  </section>
+  <p class="note" style="text-align:center;margin-top:25px">
+    Deine Einträge werden aktuell nur lokal auf diesem Gerät gespeichert.
+  </p>
 </main>
 
-<footer>Mein Ernährungscoach · Deine Gesundheit im Blick 🌿</footer>
+<footer>
+  <a href="#"><span>⌂</span>Übersicht</a>
+  <a href="#food"><span>🥗</span>Ernährung</a>
+  <a href="#water-section"><span>💧</span>Wasser</a>
+  <a href="#weight-section"><span>📈</span>Gewicht</a>
+</footer>
 
 <script>
-var todayKey = new Date().toISOString().slice(0,10);
-var data = {};
-try { data = JSON.parse(localStorage.getItem("coachData") || "{}"); } catch(e) { data = {}; }
-if(data.date !== todayKey) {
-  data = {date:todayKey, foods:[], water:0};
-}
-if(!Array.isArray(data.foods)) data.foods = [];
-if(typeof data.water !== "number") data.water = 0;
-
+const todayKey = new Date().toISOString().slice(0,10);
 document.getElementById("today").textContent =
-  new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+  new Date().toLocaleDateString("de-DE", {
+    weekday:"long", day:"2-digit", month:"long"
+  });
 
-function saveData(){
-  localStorage.setItem("coachData",JSON.stringify(data));
-}
+let meals = JSON.parse(localStorage.getItem("meals_"+todayKey) || "[]");
+let waterCount = Number(localStorage.getItem("water_"+todayKey) || 0);
 
-function number(id){
-  return Math.max(0,Number(document.getElementById(id).value)||0);
+function saveMeals(){
+  localStorage.setItem("meals_"+todayKey,JSON.stringify(meals));
 }
 
 function addFood(){
-  var name=document.getElementById("foodName").value.trim();
-  var cal=number("foodCal");
-  if(!name || !cal){
-    alert("Bitte gib eine Mahlzeit und ihre Kalorien ein.");
+  const name=document.getElementById("foodName").value.trim();
+  const cal=Number(document.getElementById("foodCal").value);
+  const pro=Number(document.getElementById("foodPro").value);
+  const carb=Number(document.getElementById("foodCarb").value);
+  const fat=Number(document.getElementById("foodFat").value);
+
+  if(!name || !document.getElementById("foodCal").value ||
+     cal<0 || pro<0 || carb<0 || fat<0){
+    alert("Bitte gib einen Namen und gültige Nährwerte ein.");
     return;
   }
-  data.foods.push({
-    name:name,cal:cal,pro:number("foodPro"),
-    carb:number("foodCarb"),fat:number("foodFat")
-  });
-  saveData();
-  ["foodName","foodCal","foodPro","foodCarb","foodFat"].forEach(function(id){
-    document.getElementById(id).value="";
-  });
+
+  meals.push({name,cal,pro,carb,fat});
+  saveMeals();
+  ["foodName","foodCal","foodPro","foodCarb","foodFat"]
+    .forEach(id=>document.getElementById(id).value="");
   render();
 }
 
 function removeFood(index){
-  data.foods.splice(index,1);
-  saveData();
+  meals.splice(index,1);
+  saveMeals();
   render();
 }
 
 function render(){
-  var totals={cal:0,pro:0,carb:0,fat:0};
-  var list=document.getElementById("foodList");
-  list.innerHTML="";
-  if(data.foods.length===0){
-    list.textContent="Noch keine Mahlzeiten eingetragen.";
-  }
-  data.foods.forEach(function(f,i){
-    totals.cal+=f.cal;
-    totals.pro+=f.pro;
-    totals.carb+=f.carb;
-    totals.fat+=f.fat;
-    var item=document.createElement("div");
-    item.className="food";
-    var left=document.createElement("div");
-    left.innerHTML="<strong></strong><div class='small'></div>";
-    left.querySelector("strong").textContent=f.name;
-    left.querySelector(".small").textContent=
-      f.cal+" kcal · Eiweiß "+f.pro+" g · KH "+f.carb+" g · Fett "+f.fat+" g";
-    var del=document.createElement("button");
-    del.className="secondary";
-    del.textContent="Entfernen";
-    del.onclick=function(){removeFood(i);};
-    item.appendChild(left);
-    item.appendChild(del);
-    list.appendChild(item);
-  });
-  document.getElementById("calories").textContent=totals.cal;
-  document.getElementById("protein").textContent=totals.pro+" g";
-  document.getElementById("carbs").textContent=totals.carb+" g";
-  document.getElementById("fat").textContent=totals.fat+" g";
-  document.getElementById("calbar").style.width=Math.min(100,totals.cal/2000*100)+"%";
-  document.getElementById("probar").style.width=Math.min(100,totals.pro/120*100)+"%";
-  document.getElementById("water").textContent=data.water+" von 8 Gläsern";
-}
+  const total=meals.reduce((a,m)=>({
+    cal:a.cal+m.cal,pro:a.pro+m.pro,
+    carb:a.carb+m.carb,fat:a.fat+m.fat
+  }),{cal:0,pro:0,carb:0,fat:0});
 
-function saveWeight(){
-  var w=Number(document.getElementById("weight").value);
-  if(!w || w<1){alert("Bitte gib ein gültiges Gewicht ein.");return;}
-  localStorage.setItem("coachWeight",w);
-  document.getElementById("weightResult").textContent="Gespeichertes Gewicht: "+w+" kg";
-  document.getElementById("weight").value="";
+  document.getElementById("calories").textContent=Math.round(total.cal);
+  document.getElementById("protein").textContent=Math.round(total.pro);
+  document.getElementById("carbs").textContent=Math.round(total.carb);
+  document.getElementById("fat").textContent=Math.round(total.fat);
+
+  const goal=2200;
+  const percent=Math.round(total.cal/goal*100);
+  document.getElementById("calbar").style.width=Math.min(percent,100)+"%";
+  document.getElementById("probar").style.width=Math.min(total.pro/150*100,100)+"%";
+  document.getElementById("carbbar").style.width=Math.min(total.carb/250*100,100)+"%";
+  document.getElementById("fatbar").style.width=Math.min(total.fat/70*100,100)+"%";
+  document.getElementById("remaining").textContent=
+    total.cal<=goal ? Math.round(goal-total.cal)+" kcal übrig" :
+    Math.round(total.cal-goal)+" kcal über dem Ziel";
+  document.getElementById("percent").textContent=percent+" %";
+  document.getElementById("mealCount").textContent=
+    meals.length+" Einträge";
+
+  const list=document.getElementById("foodList");
+  if(meals.length===0){
+    list.textContent="Noch keine Mahlzeiten eingetragen.";
+  }else{
+    list.innerHTML="";
+    meals.forEach((m,i)=>{
+      const row=document.createElement("div");
+      row.className="food-row";
+      const info=document.createElement("div");
+      const title=document.createElement("div");
+      title.className="food-name";
+      title.textContent=m.name;
+      const detail=document.createElement("div");
+      detail.className="food-detail";
+      detail.textContent=m.cal+" kcal · Protein "+m.pro+" g · KH "+m.carb+" g · Fett "+m.fat+" g";
+      info.append(title,detail);
+      const del=document.createElement("button");
+      del.className="delete";
+      del.textContent="✕";
+      del.setAttribute("aria-label","Mahlzeit löschen");
+      del.onclick=()=>removeFood(i);
+      row.append(info,del);
+      list.append(row);
+    });
+  }
 }
 
 function addWater(){
-  data.water=Math.min(8,data.water+1);
-  saveData();
-  render();
+  waterCount=Math.min(waterCount+1,20);
+  localStorage.setItem("water_"+todayKey,waterCount);
+  renderWater();
+}
+function resetWater(){
+  waterCount=0;
+  localStorage.setItem("water_"+todayKey,waterCount);
+  renderWater();
+}
+function renderWater(){
+  document.getElementById("water").textContent=waterCount;
+  const cups=document.getElementById("waterCups");
+  cups.innerHTML="";
+  for(let i=0;i<8;i++){
+    const cup=document.createElement("span");
+    cup.textContent="💧";
+    if(i<waterCount)cup.className="filled";
+    cups.append(cup);
+  }
 }
 
-var oldWeight=localStorage.getItem("coachWeight");
-if(oldWeight){
-  document.getElementById("weightResult").textContent="Gespeichertes Gewicht: "+oldWeight+" kg";
+function saveWeight(){
+  const value=Number(document.getElementById("weight").value);
+  if(!value || value<1 || value>500){
+    alert("Bitte gib ein gültiges Gewicht ein.");
+    return;
+  }
+  localStorage.setItem("savedWeight",value);
+  document.getElementById("weightResult").textContent=
+    "Zuletzt gespeichert: "+value.toLocaleString("de-DE")+" kg";
+  document.getElementById("weight").value="";
 }
+
+const oldWeight=localStorage.getItem("savedWeight");
+if(oldWeight){
+  document.getElementById("weightResult").textContent=
+    "Zuletzt gespeichert: "+Number(oldWeight).toLocaleString("de-DE")+" kg";
+}
+
 render();
+renderWater();
 </script>
 </body>
 </html>
