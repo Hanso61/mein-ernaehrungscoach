@@ -2,202 +2,227 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#176b52">
-  <title>Mein Ernährungscoach</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f7f4;
-      color: #20332b;
-    }
-    header {
-      background: #176b52;
-      color: white;
-      padding: 25px 20px;
-      border-radius: 0 0 24px 24px;
-    }
-    header h1 { margin: 0 0 7px; font-size: 25px; }
-    header p { margin: 0; opacity: .9; }
-    main { max-width: 650px; margin: auto; padding: 18px; }
-    .card {
-      background: white;
-      border-radius: 17px;
-      padding: 18px;
-      margin-bottom: 15px;
-      box-shadow: 0 3px 12px #163b2710;
-    }
-    h2 { font-size: 18px; margin: 0 0 14px; }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .stat {
-      background: #eaf4ef;
-      border-radius: 13px;
-      padding: 14px;
-    }
-    .stat strong { display: block; font-size: 23px; color: #176b52; }
-    .stat span { font-size: 13px; color: #587065; }
-    button {
-      background: #176b52;
-      color: white;
-      border: 0;
-      border-radius: 11px;
-      padding: 12px 16px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #e5f1eb; color: #176b52; }
-    input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ccd9d1;
-      border-radius: 10px;
-      font-size: 16px;
-      margin: 7px 0 12px;
-    }
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .nav button { padding: 11px 5px; font-size: 13px; }
-    .muted { color: #718078; font-size: 13px; }
-    #meldung { margin-top: 10px; color: #176b52; }
-    footer { text-align: center; padding: 20px; color: #819087; font-size: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16794b">
+<title>Mein Ernährungscoach</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f3;color:#203329;font-family:Arial,sans-serif}
+header{background:#16794b;color:white;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#d9f3e3}
+main{max-width:650px;margin:auto;padding:17px}
+.card{background:white;border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 3px 14px #153d2010}
+h2{font-size:18px;margin:0 0 15px}
+.muted{color:#718078;font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#f1f8f3;padding:14px;border-radius:14px}
+.stat strong{display:block;font-size:24px;color:#16794b;margin:7px 0}
+.progress{height:9px;background:#e4eee6;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress span{display:block;height:100%;background:#20a363;width:0%}
+input{width:100%;padding:13px;border:1px solid #dce7df;border-radius:11px;font-size:16px;margin:6px 0 12px}
+button{border:0;border-radius:12px;padding:13px 16px;background:#16794b;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#e8f4eb;color:#16794b}
+label{font-size:13px;color:#53645a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.food{padding:12px 0;border-bottom:1px solid #edf1ed}
+.food:last-child{border:0}
+.small{font-size:13px;color:#718078}
+footer{text-align:center;color:#839087;font-size:12px;padding:15px}
+</style>
 </head>
 <body>
-
 <header>
   <h1>🌿 Mein Ernährungscoach</h1>
-  <p>Dein Weg zu einem gesünderen Alltag.</p>
+  <p>Dein Tag. Deine Ernährung. Dein Fortschritt.</p>
 </header>
 
 <main>
-  <div class="nav">
-    <button onclick="zeige('tagebuch')">🍎 Tagebuch</button>
-    <button onclick="zeige('gewicht')">⚖️ Gewicht</button>
-    <button onclick="zeige('fasten')">⏱️ Fasten</button>
-  </div>
-
   <section class="card">
-    <h2>Dein Tagesüberblick</h2>
+    <div class="row">
+      <div>
+        <div class="muted" id="today"></div>
+        <h2 style="margin-top:7px">Dein Tagesüberblick</h2>
+      </div>
+      <span>💚</span>
+    </div>
     <div class="stats">
       <div class="stat">
-        <strong id="kalorien">0</strong>
-        <span>Kalorien eingetragen</span>
+        <span class="muted">Kalorien</span>
+        <strong id="calories">0</strong>
+        <span class="small">von 2000 kcal</span>
+        <div class="progress"><span id="calbar"></span></div>
       </div>
       <div class="stat">
-        <strong id="eiweiss">0 g</strong>
-        <span>Eiweiß eingetragen</span>
+        <span class="muted">Eiweiß</span>
+        <strong id="protein">0 g</strong>
+        <span class="small">von 120 g</span>
+        <div class="progress"><span id="probar"></span></div>
+      </div>
+      <div class="stat">
+        <span class="muted">Kohlenhydrate</span>
+        <strong id="carbs">0 g</strong>
+      </div>
+      <div class="stat">
+        <span class="muted">Fett</span>
+        <strong id="fat">0 g</strong>
       </div>
     </div>
-    <p class="muted">Hier siehst du später deine persönlichen Tagesziele.</p>
   </section>
 
-  <section class="card" id="tagebuch">
-    <h2>🍎 Ernährungstagebuch</h2>
-    <label for="essen">Was hast du gegessen?</label>
-    <input id="essen" placeholder="z. B. Haferflocken mit Joghurt">
-    <label for="kcal">Kalorien (geschätzt)</label>
-    <input id="kcal" type="number" min="0" placeholder="z. B. 350">
-    <label for="protein">Eiweiß in Gramm</label>
-    <input id="protein" type="number" min="0" placeholder="z. B. 20">
-    <button onclick="eintragen()">Eintrag speichern</button>
-    <p id="meldung"></p>
-    <div id="liste"></div>
+  <section class="card">
+    <h2>🍽️ Mahlzeit hinzufügen</h2>
+    <label>Was hast du gegessen?</label>
+    <input id="foodName" placeholder="z. B. Haferflocken mit Joghurt">
+    <div class="stats">
+      <div><label>Kalorien (kcal)</label><input id="foodCal" type="number" min="0" placeholder="350"></div>
+      <div><label>Eiweiß (g)</label><input id="foodPro" type="number" min="0" placeholder="20"></div>
+      <div><label>Kohlenhydrate (g)</label><input id="foodCarb" type="number" min="0" placeholder="40"></div>
+      <div><label>Fett (g)</label><input id="foodFat" type="number" min="0" placeholder="10"></div>
+    </div>
+    <button onclick="addFood()">+ Mahlzeit speichern</button>
   </section>
 
-  <section class="card" id="gewicht">
-    <h2>⚖️ Gewicht</h2>
-    <p class="muted">Deine Entwicklung festhalten.</p>
-    <input id="gewichtWert" type="number" min="1" step="0.1" placeholder="Gewicht in kg">
-    <button onclick="gewichtSpeichern()">Gewicht speichern</button>
-    <p id="gewichtMeldung"></p>
+  <section class="card">
+    <h2>📋 Dein Ernährungstagebuch</h2>
+    <div id="foodList" class="muted">Noch keine Mahlzeiten eingetragen.</div>
   </section>
 
-  <section class="card" id="fasten">
-    <h2>⏱️ Intervallfasten</h2>
-    <p>Plane später dein persönliches Fastenfenster, zum Beispiel 16:8 oder 18:6.</p>
-    <button class="secondary" onclick="alert('Der Fasten-Timer wird in einem späteren Schritt ergänzt.')">
-      Fastenbereich öffnen
-    </button>
+  <section class="card">
+    <h2>⚖️ Dein Gewicht</h2>
+    <label>Aktuelles Gewicht (kg)</label>
+    <input id="weight" type="number" min="1" step="0.1" placeholder="z. B. 85.5">
+    <button onclick="saveWeight()">Gewicht speichern</button>
+    <p id="weightResult" class="muted">Noch kein Gewicht gespeichert.</p>
+  </section>
+
+  <section class="card">
+    <h2>💧 Wasser trinken</h2>
+    <div class="row">
+      <div>
+        <strong id="water">0 von 8 Gläsern</strong>
+        <p class="muted">Ein Glas entspricht ungefähr 250 ml.</p>
+      </div>
+      <button onclick="addWater()">+ Glas</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⏳ Fasten</h2>
+    <p class="muted">Dein Fastenbereich wird später mit individuellen Fastenplänen erweitert.</p>
+    <button class="secondary" onclick="alert('Die Fastenfunktion bauen wir als Nächstes aus.')">Fastenbereich öffnen</button>
   </section>
 
   <section class="card">
     <h2>🤖 Dein KI-Coach</h2>
-    <p>Hier soll später die intelligente Unterstützung für Ernährung, Bewegung und deine Ziele entstehen.</p>
-    <p class="muted">Die KI-Funktionen werden wir Schritt für Schritt ergänzen.</p>
-  </section>
-
-  <section class="card">
-    <h2>💡 Körper-Wissen</h2>
-    <p>Entdecke später verständliche Informationen über Stoffwechsel, Eiweiß, Zucker, Schlaf und Bewegung.</p>
+    <p class="muted">Hier wird später dein persönlicher Ernährungscoach deine Ernährung und Fortschritte auswerten.</p>
+    <button class="secondary" onclick="alert('Dein KI-Coach wird in einem späteren Schritt eingerichtet.')">KI-Coach ansehen</button>
   </section>
 </main>
 
-<footer>Mein Ernährungscoach · Erste Testversion</footer>
+<footer>Mein Ernährungscoach · Deine Gesundheit im Blick 🌿</footer>
 
 <script>
-  let tagesKalorien = 0;
-  let tagesEiweiss = 0;
+var todayKey = new Date().toISOString().slice(0,10);
+var data = {};
+try { data = JSON.parse(localStorage.getItem("coachData") || "{}"); } catch(e) { data = {}; }
+if(data.date !== todayKey) {
+  data = {date:todayKey, foods:[], water:0};
+}
+if(!Array.isArray(data.foods)) data.foods = [];
+if(typeof data.water !== "number") data.water = 0;
 
-  function eintragen() {
-    const essen = document.getElementById("essen").value.trim();
-    const kcal = Number(document.getElementById("kcal").value);
-    const protein = Number(document.getElementById("protein").value);
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
 
-    if (!essen || !Number.isFinite(kcal) || !Number.isFinite(protein) ||
-        kcal < 0 || protein < 0 ||
-        document.getElementById("kcal").value === "" ||
-        document.getElementById("protein").value === "") {
-      document.getElementById("meldung").textContent =
-        "Bitte alle Felder korrekt ausfüllen.";
-      return;
-    }
+function saveData(){
+  localStorage.setItem("coachData",JSON.stringify(data));
+}
 
-    tagesKalorien += kcal;
-    tagesEiweiss += protein;
+function number(id){
+  return Math.max(0,Number(document.getElementById(id).value)||0);
+}
 
-    document.getElementById("kalorien").textContent = tagesKalorien;
-    document.getElementById("eiweiss").textContent = tagesEiweiss + " g";
-
-    const eintrag = document.createElement("p");
-    eintrag.textContent = essen + " – " + kcal + " kcal – " + protein + " g Eiweiß";
-    document.getElementById("liste").appendChild(eintrag);
-
-    document.getElementById("meldung").textContent = "Eintrag hinzugefügt!";
-    document.getElementById("essen").value = "";
-    document.getElementById("kcal").value = "";
-    document.getElementById("protein").value = "";
+function addFood(){
+  var name=document.getElementById("foodName").value.trim();
+  var cal=number("foodCal");
+  if(!name || !cal){
+    alert("Bitte gib eine Mahlzeit und ihre Kalorien ein.");
+    return;
   }
+  data.foods.push({
+    name:name,cal:cal,pro:number("foodPro"),
+    carb:number("foodCarb"),fat:number("foodFat")
+  });
+  saveData();
+  ["foodName","foodCal","foodPro","foodCarb","foodFat"].forEach(function(id){
+    document.getElementById(id).value="";
+  });
+  render();
+}
 
-  function gewichtSpeichern() {
-    const wert = Number(document.getElementById("gewichtWert").value);
-    if (!Number.isFinite(wert) || wert <= 0 ||
-        document.getElementById("gewichtWert").value === "") {
-      document.getElementById("gewichtMeldung").textContent =
-        "Bitte ein gültiges Gewicht eingeben.";
-      return;
-    }
-    document.getElementById("gewichtMeldung").textContent =
-      "Gewicht eingetragen: " + wert + " kg";
-  }
+function removeFood(index){
+  data.foods.splice(index,1);
+  saveData();
+  render();
+}
 
-  function zeige(id) {
-    document.getElementById(id).scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+function render(){
+  var totals={cal:0,pro:0,carb:0,fat:0};
+  var list=document.getElementById("foodList");
+  list.innerHTML="";
+  if(data.foods.length===0){
+    list.textContent="Noch keine Mahlzeiten eingetragen.";
   }
+  data.foods.forEach(function(f,i){
+    totals.cal+=f.cal;
+    totals.pro+=f.pro;
+    totals.carb+=f.carb;
+    totals.fat+=f.fat;
+    var item=document.createElement("div");
+    item.className="food";
+    var left=document.createElement("div");
+    left.innerHTML="<strong></strong><div class='small'></div>";
+    left.querySelector("strong").textContent=f.name;
+    left.querySelector(".small").textContent=
+      f.cal+" kcal · Eiweiß "+f.pro+" g · KH "+f.carb+" g · Fett "+f.fat+" g";
+    var del=document.createElement("button");
+    del.className="secondary";
+    del.textContent="Entfernen";
+    del.onclick=function(){removeFood(i);};
+    item.appendChild(left);
+    item.appendChild(del);
+    list.appendChild(item);
+  });
+  document.getElementById("calories").textContent=totals.cal;
+  document.getElementById("protein").textContent=totals.pro+" g";
+  document.getElementById("carbs").textContent=totals.carb+" g";
+  document.getElementById("fat").textContent=totals.fat+" g";
+  document.getElementById("calbar").style.width=Math.min(100,totals.cal/2000*100)+"%";
+  document.getElementById("probar").style.width=Math.min(100,totals.pro/120*100)+"%";
+  document.getElementById("water").textContent=data.water+" von 8 Gläsern";
+}
+
+function saveWeight(){
+  var w=Number(document.getElementById("weight").value);
+  if(!w || w<1){alert("Bitte gib ein gültiges Gewicht ein.");return;}
+  localStorage.setItem("coachWeight",w);
+  document.getElementById("weightResult").textContent="Gespeichertes Gewicht: "+w+" kg";
+  document.getElementById("weight").value="";
+}
+
+function addWater(){
+  data.water=Math.min(8,data.water+1);
+  saveData();
+  render();
+}
+
+var oldWeight=localStorage.getItem("coachWeight");
+if(oldWeight){
+  document.getElementById("weightResult").textContent="Gespeichertes Gewicht: "+oldWeight+" kg";
+}
+render();
 </script>
-
 </body>
 </html>
