@@ -8,21 +8,40 @@
 <title>Mein Ernährungscoach</title>
   
 <style>
-/* PREMIUM DESIGN: ANTHRAZIT & SMARAGDGRÜN */
+
+* {
+  box-sizing: border-box;
+}
 
 body {
+  margin: 0;
   background: #101815;
   color: #edf5f0;
+  font-family: Arial, sans-serif;
 }
 
 header {
   background: linear-gradient(135deg, #202c27, #101b17);
-  color: #ffffff;
+  color: white;
+  padding: 25px 20px 30px;
   border-bottom: 1px solid #28513f;
+  border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
 }
 
 header p {
+  margin: 8px 0 0;
   color: #a9d8bd;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 17px;
 }
 
 .card {
@@ -30,32 +49,71 @@ header p {
   color: #edf5f0;
   border: 1px solid #2a3932;
   box-shadow: 0 4px 18px #00000030;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 15px;
 }
 
-.stat {
-  background: #25312c;
-}
-
-.stat strong {
-  color: #42c99a;
+h2 {
+  font-size: 18px;
+  margin: 0 0 15px;
 }
 
 .muted, .small, label {
   color: #a6b8ad;
 }
 
+.muted {
+  font-size: 13px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: #25312c;
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: #42c99a;
+  margin: 7px 0;
+}
+
 .progress {
+  height: 9px;
   background: #39463f;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 9px;
 }
 
 .progress span {
+  display: block;
+  height: 100%;
+  width: 0;
   background: linear-gradient(90deg, #159b70, #43d5a2);
 }
 
 input {
+  width: 100%;
+  padding: 13px;
   background: #111b17;
-  color: #ffffff;
+  color: white;
   border: 1px solid #40554a;
+  border-radius: 11px;
+  font-size: 16px;
+  margin: 6px 0 12px;
 }
 
 input::placeholder {
@@ -63,8 +121,14 @@ input::placeholder {
 }
 
 button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 16px;
   background: #159b70;
-  color: #ffffff;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 button.secondary {
@@ -72,13 +136,39 @@ button.secondary {
   color: #55d7a5;
 }
 
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
 .food {
-  border-bottom-color: #35443c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #35443c;
+}
+
+.food:last-child {
+  border: 0;
 }
 
 footer {
+  text-align: center;
   color: #91a69a;
+  font-size: 12px;
+  padding: 15px;
 }
+
+@media (max-width: 360px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
